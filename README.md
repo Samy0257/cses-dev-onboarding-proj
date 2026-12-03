@@ -40,3 +40,6 @@ If you're a dev, read README-dev.md. If you're an EM, read README-em.md
 If you get stuck on any of the onboarding, shoot either of the VP Techs a message on the slack. you can also use email if you want :)
 David Wan (dpwan@ucsd.edu)
 Caden Cheng (cfc005@ucsd.edu)
+
+
+Onboarding completed by Samuel Kidane
