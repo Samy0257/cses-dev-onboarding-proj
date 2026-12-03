@@ -10,13 +10,18 @@ datasource db {
   provider = "sqlite"
 }
 
-// TODO (task 3): model a user and their counters.
-//
-// Requirements:
-// - A User has a unique `username`.
-// - A User has many Counters.
-// - A Counter has a `color` ("red" | "green" | "blue") and an integer `value`
-//   that starts at 0.
-// - A user can have at most ONE counter per color.
-//
-// lib/counterStore.ts queries these models. Use it to check your names.
+model User {
+  id       Int       @id @default(autoincrement())
+  username String    @unique
+  counters Counter[]
+}
+
+model Counter {
+  id     Int    @id @default(autoincrement())
+  color  String
+  value  Int    @default(0)
+  userId Int
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, color])
+}
